@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kos.example/schemas/device-info.schema.json",
+  "$id": "https://raw.githubusercontent.com/KaiDevious/kOS-Core/main/schemas/device-info.schema.json",
   "title": "kOS Device Info",
   "description": "Draft interoperable device metadata; pre-alpha, not a production endpoint contract.",
   "type": "object",
