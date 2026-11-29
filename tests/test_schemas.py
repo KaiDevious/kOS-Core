@@ -108,5 +108,47 @@ class PairingContractTests(unittest.TestCase):
         validator.validate(record)
 
 
+
+class DeviceAndSyncContractTests(unittest.TestCase):
+    def test_device_info_rejects_unknown_fields_and_capabilities(self):
+        schema = load_schema("device-info.schema.json")
+        validator = Draft202012Validator(schema)
+        device = {
+            "schema_version": "0.1.0",
+            "device_id": "device-a",
+            "display_name": "kOS Desktop",
+            "platform": "desktop",
+            "platform_version": "1.0",
+            "capabilities": ["local_pairing", "appearance_sync"],
+        }
+        validator.validate(device)
+        with self.assertRaises(Exception):
+            validator.validate(dict(device, private_key="never-include"))
+        invalid = dict(device, capabilities=["root_shell"])
+        with self.assertRaises(Exception):
+            validator.validate(invalid)
+
+    def test_sync_manifest_accepts_metadata_and_rejects_secrets(self):
+        schema = load_schema("sync-manifest.schema.json")
+        validator = Draft202012Validator(schema)
+        manifest = {
+            "schema_version": "0.1.0",
+            "device_id": "device-a",
+            "generated_at": "2026-11-29T12:00:00Z",
+            "records": [{
+                "record_id": "appearance-1",
+                "category": "appearance",
+                "revision": 1,
+                "updated_at": "2026-11-29T11:59:00Z",
+                "content_digest": "a" * 64,
+                "content_size": 128,
+                "media_type": "application/json",
+            }],
+        }
+        validator.validate(manifest)
+        manifest["records"][0]["access_token"] = "never-include"
+        with self.assertRaises(Exception):
+            validator.validate(manifest)
+
 if __name__ == "__main__":
     unittest.main()
