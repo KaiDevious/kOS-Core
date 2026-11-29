@@ -57,3 +57,5 @@ Code and specifications are licensed under Apache License 2.0. See LICENSE. Thir
 ## Protocol contracts
 
 The `schemas/` directory contains versioned device and sync contracts. Pairing payload schemas define request expiry, explicit receiver decisions, capability grants, and public trusted-device metadata. See [the pairing protocol](docs/protocols/pairing.md). These remain pre-alpha contracts and are not production endpoints.
+
+- [Local Connect API surface draft](docs/protocols/local-api-surface.md)
