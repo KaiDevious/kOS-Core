@@ -52,3 +52,8 @@ This repository is the source of truth for interoperable data models, protocol s
 ## License
 
 Code and specifications are licensed under Apache License 2.0. See LICENSE. Third-party materials retain their own notices and licenses.
+
+
+## Protocol contracts
+
+The `schemas/` directory contains versioned device and sync contracts. Pairing payload schemas define request expiry, explicit receiver decisions, capability grants, and public trusted-device metadata. See [the pairing protocol](docs/protocols/pairing.md). These remain pre-alpha contracts and are not production endpoints.
