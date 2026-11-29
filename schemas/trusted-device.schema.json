@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kos.example/schemas/trusted-device.schema.json",
+  "$id": "https://raw.githubusercontent.com/KaiDevious/kOS-Core/main/schemas/trusted-device.schema.json",
   "title": "kOS Trusted Device Record",
   "description": "Public trust metadata only. Never store private keys, bearer tokens, or pairing secrets here.",
   "type": "object",
