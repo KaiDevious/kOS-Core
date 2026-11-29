@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kos.example/schemas/device-info.schema.json",
+  "title": "kOS Device Info",
+  "description": "Draft interoperable device metadata; pre-alpha, not a production endpoint contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "device_id",
+    "display_name",
+    "platform",
+    "platform_version",
+    "capabilities"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Opaque public device identifier; never a private key or secret."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "desktop",
+        "phone",
+        "watch",
+        "console"
+      ]
+    },
+    "platform_version": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "local_pairing",
+          "file_transfer",
+          "appearance_sync",
+          "notification_preferences_sync",
+          "game_save_sync"
+        ]
+      }
+    },
+    "last_seen": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
