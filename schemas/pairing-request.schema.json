@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KaiDevious/kOS-Core/main/schemas/pairing-request.schema.json",
+  "title": "kOS Pairing Request",
+  "description": "Versioned pairing request payload. Transport security and user approval are enforced separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "created_at",
+    "expires_at",
+    "requester",
+    "requested_capabilities",
+    "nonce"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requester": {
+      "$ref": "device-info.schema.json"
+    },
+    "requested_capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "file_transfer",
+          "appearance_sync",
+          "notification_preferences_sync",
+          "game_save_sync"
+        ]
+      }
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 128,
+      "description": "Random per-request challenge; not a credential and not sufficient to authenticate a peer."
+    }
+  }
+}
