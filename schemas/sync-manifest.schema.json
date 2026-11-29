@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kos.example/schemas/sync-manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/KaiDevious/kOS-Core/main/schemas/sync-manifest.schema.json",
   "title": "kOS Sync Manifest",
   "description": "Draft manifest for supported sync records; not a stable production API.",
   "type": "object",
